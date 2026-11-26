@@ -1,15 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weeknight Kitchen</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EFF2EA">
+  <meta name="description" content="여울 — 고양시 세모네 가족의 2026년 11월 가계부. 수입, 지출, 예산과 저축의 흐름을 한 장부에서.">
+  <title>대시보드 — 여울</title>
+  <link rel="stylesheet" href="style.css">
+  <script>window.__shotReady=false;window.__route=location.hash||'#/';</script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-<header><a href="#/">Weeknight Kitchen</a></header>
-<main id="app"></main>
-<footer>Six recipes for busy evenings.</footer>
+  <a class="skip-link" href="#app">본문으로 바로가기</a>
+  <aside class="rail" aria-label="주 메뉴">
+    <a class="brand" href="#/" aria-label="여울 대시보드">
+      <span class="brand-name">여울</span>
+      <span class="brand-tagline">우리 집 돈의 흐름</span>
+    </a>
+    <div class="household-note"><span class="household-mark">세</span><div><strong>세모네 가계부</strong><span>경기도 고양시 · 3인</span></div></div>
+    <nav class="rail-nav" aria-label="가계부 메뉴">
+      <a href="#/" data-route="/"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M9 20v-6h6v6"/></svg><span>대시보드</span></a>
+      <a href="#/transactions" data-route="/transactions"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h14v18H5zM5 8h14M5 12h14M5 16h8"/></svg><span>거래내역</span></a>
+      <a href="#/budget" data-route="/budget"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20V9m8 11V4m8 16v-7M2 20h20"/></svg><span>예산</span></a>
+      <a href="#/fixed" data-route="/fixed"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3v18M19 3v18M5 8h14M5 16h14"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="16" r="2"/></svg><span>고정비</span></a>
+      <a href="#/goals" data-route="/goals"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11Z"/></svg><span>저축목표</span></a>
+      <a href="#/report" data-route="/report"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3v18h16M8 17v-4m5 4V7m5 10v-6"/></svg><span>리포트</span></a>
+      <a href="#/settings" data-route="/settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg><span>설정</span></a>
+    </nav>
+    <div class="rail-month" data-month-control></div>
+    <div class="rail-foot"><span class="status-dot"></span> 이 브라우저에 저장됨</div>
+  </aside>
+  <div class="page-frame">
+    <header class="mobile-header"><a class="brand-name" href="#/">여울</a><span>2026년 11월 장부</span></header>
+    <main id="app" tabindex="-1"><p class="loading-note">장부를 펼치는 중입니다.</p></main>
+  </div>
+  <nav class="tabbar" aria-label="주요 메뉴">
+    <a href="#/" data-route="/"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg><span>홈</span></a>
+    <a href="#/transactions" data-route="/transactions"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h14v18H5zM5 8h14M5 12h14M5 16h8"/></svg><span>거래</span></a>
+    <a href="#/budget" data-route="/budget"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20V9m8 11V4m8 16v-7M2 20h20"/></svg><span>예산</span></a>
+    <a href="#/goals" data-route="/goals"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11Z"/></svg><span>저축</span></a>
+    <a href="#/report" data-route="/report"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3v18h16M8 17v-4m5 4V7m5 10v-6"/></svg><span>리포트</span></a>
+  </nav>
 </body>
 </html>
