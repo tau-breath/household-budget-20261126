@@ -201,6 +201,7 @@ export function daysLeft(month = state.month) {
 }
 
 export function nextFixedCosts(limit = 4, month = state.month) {
+  if (!state.fixedCosts.length) return [];
   const todayDay = month === CURRENT_MONTH ? dayOf(TODAY) : 1;
   const enabled = state.fixedCosts.filter((item) => item.enabled);
   const soon = enabled

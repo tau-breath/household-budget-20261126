@@ -184,7 +184,7 @@ async function open(page, route) {
   const mp = await mobile.newPage();
   mp.on('console', (msg) => { if (msg.type() === 'error') consoleErrors.push(`mobile: ${msg.text()}`); });
   mp.on('pageerror', (err) => consoleErrors.push(`mobile pageerror: ${err.message}`));
-  for (const route of ['/', '/calendar', '/transactions', '/budget', '/fixed', '/goals', '/report', '/notes']) {
+  for (const route of ROUTES) {
     await mp.goto(`${BASE}/#${route}`, { waitUntil: 'load' });
     await mp.waitForFunction(() => window.__shotReady === true, { timeout: 10000 }).catch(() => note(`mobile ready timeout ${route}`));
     const file = path.join(OUT, `mobile${route === '/' ? '-home' : route.replace('/', '-')}.png`);

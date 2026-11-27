@@ -73,8 +73,8 @@ export function groupedBars(rows, currentMonth, options = {}) {
       ${isCurrent ? `<rect x="${(center - group / 2 + 4).toFixed(1)}" y="${top - 22}" width="${(group - 8).toFixed(1)}" height="${chartHeight + 22}" class="chart-band"/>` : ''}
       <rect x="${incomeX.toFixed(1)}" y="${y(row.income).toFixed(1)}" width="${barWidth}" height="${Math.max(2, top + chartHeight - y(row.income)).toFixed(1)}" rx="1.5" class="chart-income"/>
       <rect x="${spendingX.toFixed(1)}" y="${y(row.spending).toFixed(1)}" width="${barWidth}" height="${Math.max(2, top + chartHeight - y(row.spending)).toFixed(1)}" rx="1.5" class="chart-spending"/>
-      <text x="${(incomeX + barWidth / 2).toFixed(1)}" y="${(y(row.income) - 6).toFixed(1)}" text-anchor="middle" class="chart-value">${compactWon(row.income)}</text>
-      <text x="${(spendingX + barWidth / 2).toFixed(1)}" y="${(y(row.spending) - 6).toFixed(1)}" text-anchor="middle" class="chart-value spend">${compactWon(row.spending)}</text>
+      <text x="${(incomeX + barWidth / 2).toFixed(1)}" y="${(y(row.income) - 6).toFixed(1)}" text-anchor="middle" class="chart-value">${row.income ? compactWon(row.income) : '0원'}</text>
+      <text x="${(spendingX + barWidth / 2).toFixed(1)}" y="${(y(row.spending) - 6).toFixed(1)}" text-anchor="middle" class="chart-value spend">${row.spending ? compactWon(row.spending) : '0원'}</text>
       <text x="${center}" y="${height - 12}" text-anchor="middle" class="chart-month${isCurrent ? ' is-current' : ''}">${Number(row.month.slice(5))}월</text>
     </g>`;
   }).join('');

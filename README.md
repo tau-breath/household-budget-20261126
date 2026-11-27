@@ -61,6 +61,8 @@ node serve.ts &
 xvfb-run -a node tools/verify.cjs     # needs patchright; ALL OK on the final code
 ```
 
+Print styles hide the rail, tabbar, month control and buttons so the ledger stays readable on paper; the verify script walks all nine routes (desktop and mobile) with screenshots.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

@@ -666,3 +666,12 @@ input[type="number"] { text-align:right; }
   .note-meta { min-width:74px; }
   .note-remove { padding:2px; }
 }
+
+/* ── 인쇄 ─────────────────────────────────────────────────────── */
+@media print {
+  .rail,.tabbar,.month-control,.button { display:none !important; }
+  html,body,.page-frame,#app { background:#fff; }
+  .page-frame { margin-left:0; }
+  .card { break-inside:avoid; border:1px solid var(--line); }
+  a { text-decoration:none; }
+}
