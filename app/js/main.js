@@ -10,6 +10,7 @@ const routes = {
   '/fixed': { title: '고정비', load: () => import('./pages/fixed.js') },
   '/goals': { title: '저축목표', load: () => import('./pages/goals.js') },
   '/report': { title: '리포트', load: () => import('./pages/report.js') },
+  '/notes': { title: '메모', load: () => import('./pages/notes.js') },
   '/settings': { title: '설정', load: () => import('./pages/settings.js') }
 };
 let renderSequence = 0;
@@ -70,5 +71,30 @@ document.addEventListener('click', async (event) => {
 
 applyTheme(getTheme());
 window.addEventListener('hashchange', render);
+
+const shortcutRoutes = {
+  d: '/', c: '/calendar', t: '/transactions', b: '/budget',
+  f: '/fixed', s: '/settings', r: '/report', l: '/goals'
+};
+let shortcutArmed = false;
+let shortcutArmedAt = 0;
+
+document.addEventListener('keydown', (event) => {
+  if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+  if (event.target instanceof Element && event.target.closest('input, select, textarea, [contenteditable]')) return;
+  if (event.key === 'g') {
+    shortcutArmed = true;
+    shortcutArmedAt = Date.now();
+    return;
+  }
+  if (!shortcutArmed || Date.now() - shortcutArmedAt > 800) {
+    shortcutArmed = false;
+    return;
+  }
+  shortcutArmed = false;
+  const route = shortcutRoutes[event.key];
+  if (route) location.hash = `#${route}`;
+});
+
 subscribe(render);
 render();

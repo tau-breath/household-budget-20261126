@@ -18,6 +18,7 @@ export function loadState() {
       ...seed,
       ...parsed,
       household: { ...seed.household, ...(parsed.household ?? {}) },
+      notes: Array.isArray(parsed.notes) ? parsed.notes : seed.notes,
       categories: seed.categories.map((category) => {
         const saved = parsed.categories?.find((item) => item.id === category.id);
         return saved ? { ...category, ...saved } : category;
@@ -343,6 +344,16 @@ export function addGoal(goal) {
 
 export function removeGoal(id) {
   commit({ ...state, goals: state.goals.filter((goal) => goal.id !== id) });
+}
+
+export function addNote({ date, title, body, category }) {
+  const note = { id: `n-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, date, title, body, category };
+  commit({ ...state, notes: [note, ...state.notes] });
+  return note;
+}
+
+export function removeNote(id) {
+  commit({ ...state, notes: state.notes.filter((note) => note.id !== id) });
 }
 
 export function confirmMonth(month = state.month) {

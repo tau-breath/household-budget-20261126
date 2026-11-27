@@ -2,25 +2,37 @@
   {
     "file": "1-dashboard.png",
     "path": "#/",
-    "viewport": { "width": 1280, "height": 800 },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
     "note": "desktop"
   },
   {
     "file": "2-calendar.png",
     "path": "#/calendar",
-    "viewport": { "width": 1280, "height": 800 },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
     "note": "desktop"
   },
   {
     "file": "3-budget.png",
     "path": "#/budget",
-    "viewport": { "width": 1280, "height": 800 },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
     "note": "desktop"
   },
   {
     "file": "4-phone-dashboard.png",
     "path": "#/",
-    "viewport": { "width": 390, "height": 844 },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
     "note": "phone size"
   }
 ]

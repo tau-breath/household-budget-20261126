@@ -75,8 +75,10 @@ export function render() {
             <li><span>필터 칩</span><strong>Space</strong></li>
             <li><span>초점 표시</span><strong>2px 테두리</strong></li>
             <li><span>표 읽기</span><strong>scope=col·row</strong></li>
+            <li><span>화면 이동</span><strong>g 누른 뒤 d·c·t·b·f·s·r·l</strong></li>
           </ul>
-          <p class="rule-note">마우스 없이도 모든 화면을 읽고 고칠 수 있고, 차트에는 같은 내용을 담은 표와 설명이 붙어 있습니다.</p>`)}
+          <p class="rule-note">마우스 없이도 모든 화면을 읽고 고칠 수 있고, 차트에는 같은 내용을 담은 표와 설명이 붙어 있습니다.</p>
+          <p class="rule-note">g를 누르고 0.8초 안에 d(대시보드), c(달력), t(거래내역), b(예산), f(고정비), s(설정), r(리포트), l(저축목표)를 누르면 해당 화면으로 이동합니다. 글자를 적는 칸에서는 작동하지 않습니다.</p>`)}
       </div>
     </div>`;
 }

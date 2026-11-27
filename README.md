@@ -17,6 +17,7 @@
 | `#/fixed` | 고정비 | 월세·보험·학원·구독 12건, 7칸 결제일 달력, 결제 진행률, 중지·재개·추가·삭제, 구독 점검 |
 | `#/goals` | 저축목표 | 비상금·여행·교육 3개 목표의 진행률 고리, 월 필요액, 납입 기록, 목표 추가 |
 | `#/report` | 리포트 | 6개월 수입·지출 막대, 이번 달 누적 지출과 생활비 예산 속도, 분류별 이번 달/지난달 비교, 요일별 평균, 큰 지출 다섯, 자산과 순자산 |
+| `#/notes` | 메모 | 집안 살림 메모(관리비 이의신청, 학원비 인상, 보일러 점검)를 분류와 함께 적고, 분류로 거르고, 한 번 더 눌러 지웁니다 |
 | `#/settings` | 설정 | 이번 달 확정(도장), 밝은/어두운 테마, 저장 위치, JSON 내보내기·가져오기, 초기화 |
 
 ## Run it
@@ -44,14 +45,16 @@ app/js/format.js      won, compact won, percent, dates, month arithmetic
 app/js/ui.js          shared markup: cards, chips, bars, rings, legend rows, page headings, heat levels
 app/js/charts.js      hand-written SVG: donut, grouped bars, cumulative-vs-pace line, weekday bars
 app/js/data/seed.js   the household's figures: 98 November entries, fixed costs, goals, six months, assets
-app/js/pages/         one module per page, loaded with import()
+app/js/pages/         one module per page (dashboard, calendar, transactions, budget, fixed, goals, report, notes, settings), loaded with import()
 ```
+
+Type `g` then `d`, `c`, `t`, `b`, `f`, `l`, `r` or `s` anywhere outside a form to jump to 대시보드, 달력, 거래내역, 예산, 고정비, 저축목표, 리포트, 설정.
 
 Every figure comes from one store, so a transaction added on `#/transactions` moves the dashboard, the calendar, the budget table and the report together, and a budget edited on `#/budget` re-marks the over-budget rows everywhere. The numbers are derived, never typed twice: the November total, the daily series, the category shares and the six-month bars all read the same transaction list.
 
 ## Testing
 
-`tools/verify.cjs` drives the site in headless Chromium (patchright) at 1280×800 and 390×844: it renders all eight pages, runs every control (month arrows, calendar day, quick add, delete and undo, budget editing, fixed-cost toggle and add, goal contribution and add, theme, month confirm, export), checks for horizontal overflow, console errors and empty states, and writes screenshots.
+`tools/verify.cjs` drives the site in headless Chromium (patchright) at 1280×800 and 390×844: it renders all nine pages, runs every control (month arrows, calendar day, quick add, delete and undo, budget editing, fixed-cost toggle and add, goal contribution and add, theme, month confirm, export), checks for horizontal overflow, console errors and empty states, and writes screenshots.
 
 ```sh
 node serve.ts &

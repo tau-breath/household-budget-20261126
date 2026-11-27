@@ -6,7 +6,7 @@ const path = require('path');
 
 const BASE = (process.env.BASE || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const OUT = process.env.OUT || '/data/home/work/shots';
-const ROUTES = ['/', '/calendar', '/transactions', '/budget', '/fixed', '/goals', '/report', '/settings'];
+const ROUTES = ['/', '/calendar', '/transactions', '/budget', '/fixed', '/goals', '/report', '/notes', '/settings'];
 const problems = [];
 const note = (msg) => problems.push(msg);
 
@@ -146,6 +146,21 @@ async function open(page, route) {
   if (goalCardsAfter !== goalCardsBefore + 1) note('goal add did not add a card');
   await page.evaluate(() => localStorage.removeItem('yeoul-household-v1'));
 
+  // 메모: 추가 + 필터 + 삭제
+  await open(page, '/notes');
+  const notesBefore = await page.evaluate(() => document.querySelectorAll('.note-item').length);
+  await page.fill('#note-form [name=title]', '검증 메모');
+  await page.fill('#note-form [name=body]', '검증용 본문입니다.');
+  await page.click('#note-form button[type=submit]');
+  await page.waitForTimeout(250);
+  const notesAfter = await page.evaluate(() => document.querySelectorAll('.note-item').length);
+  if (notesAfter !== notesBefore + 1) note(`note add did not add an item (${notesBefore} -> ${notesAfter})`);
+  await page.click('.note-filter [data-chip="수리"]');
+  await page.waitForTimeout(200);
+  const filtered = await page.evaluate(() => document.querySelectorAll('.note-item').length);
+  if (filtered === 0 || filtered >= notesAfter) note(`note filter did not narrow the list (${filtered})`);
+  await page.evaluate(() => localStorage.removeItem('yeoul-household-v1'));
+
   // 설정: 테마 + 확정
   await open(page, '/settings');
   await page.click('[data-theme="dark"]');
@@ -169,7 +184,7 @@ async function open(page, route) {
   const mp = await mobile.newPage();
   mp.on('console', (msg) => { if (msg.type() === 'error') consoleErrors.push(`mobile: ${msg.text()}`); });
   mp.on('pageerror', (err) => consoleErrors.push(`mobile pageerror: ${err.message}`));
-  for (const route of ['/', '/calendar', '/transactions', '/budget', '/fixed', '/goals', '/report']) {
+  for (const route of ['/', '/calendar', '/transactions', '/budget', '/fixed', '/goals', '/report', '/notes']) {
     await mp.goto(`${BASE}/#${route}`, { waitUntil: 'load' });
     await mp.waitForFunction(() => window.__shotReady === true, { timeout: 10000 }).catch(() => note(`mobile ready timeout ${route}`));
     const file = path.join(OUT, `mobile${route === '/' ? '-home' : route.replace('/', '-')}.png`);

@@ -188,6 +188,12 @@ export const goals = [
   }
 ];
 
+export const notes = [
+  { id: 'note-academy', date: '2026-11-14', title: '12월 학원비 인상 안내', body: '아이 학원에서 12월분부터 월 420,000원을 456,000원으로 올린다고 안내했다. 12월 고정비와 교육 예산에 반영할지 27일 이체 전에 결정할 것.', category: '학교' },
+  { id: 'note-maintenance', date: '2026-11-18', title: '관리비 이의신청 접수', body: '10월 관리비 청구분에서 공용 전기 분담금이 8,200원 늘어난 것을 확인하고 관리사무소에 이의신청을 접수했다. 답변 기한은 12월 2일.', category: '돈' },
+  { id: 'note-boiler', date: '2026-11-24', title: '보일러 점검 예약', body: '겨울철 배관 점검 기사 방문 예약. 11월 29일 오전 10시, 점검 전 난방 이상 느꼈던 시간을 미리 적어 두기.', category: '수리' }
+];
+
 export const previousMonth = [
   { id: 'housing', actual: 948000, budget: 920000 },
   { id: 'food', actual: 902000, budget: 800000 },
@@ -225,6 +231,7 @@ export const assets = [
   { name: '부채', amount: -1240000, note: '다음 달 신용카드 결제 예정' }
 ];
 
+
 export function createSeedState() {
   const state = structuredClone({
     version: 1,
@@ -235,6 +242,7 @@ export function createSeedState() {
     transactions,
     fixedCosts,
     goals,
+    notes,
     previousMonth,
     report,
     assets,

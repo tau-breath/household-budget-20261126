@@ -607,7 +607,7 @@ input[type="number"] { text-align:right; }
   .goal-detail { grid-template-columns:repeat(2,1fr); gap:8px 0; }
   .goal-detail > div:nth-child(2) { border-right:0; }
   .goal-detail > div:nth-child(3),.goal-detail > div:nth-child(4) { border-top:1px solid var(--line); padding-top:6px; }
-  .tabbar { position:fixed; z-index:40; inset:auto 0 0; display:grid; grid-template-columns:repeat(5,1fr); padding:6px 6px calc(6px + env(safe-area-inset-bottom)); border-top:1px solid var(--line-2); background:var(--card); }
+  .tabbar { position:fixed; z-index:40; inset:auto 0 0; display:grid; grid-template-columns:repeat(6,1fr); padding:6px 6px calc(6px + env(safe-area-inset-bottom)); border-top:1px solid var(--line-2); background:var(--card); }
   .tabbar a { min-height:50px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:var(--ink-3); font-size:11px; }
   .tabbar a.is-current { color:var(--persimmon); }
   .tabbar .nav-icon { width:19px; height:19px; }
@@ -637,4 +637,32 @@ input[type="number"] { text-align:right; }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+}
+
+/* ── 메모 ─────────────────────────────────────────────────────── */
+.note-band { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:0; }
+.note-band > div { min-width:0; padding:0 12px; border-left:1px solid var(--line); }
+.note-band > div:first-child { padding-left:0; border-left:0; }
+.note-band dt { color:var(--ink-3); font-size:11px; white-space:nowrap; }
+.note-band dd { margin-top:2px; font-size:clamp(13px,1.05vw,17px); font-weight:600; letter-spacing:-.04em; white-space:nowrap; }
+.note-band-card .summary-line { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); }
+.note-filter { margin-bottom:12px; }
+.note-list { display:flex; flex-direction:column; }
+.note-item { display:flex; gap:12px; align-items:flex-start; padding:12px 2px; border-bottom:1px solid var(--line); }
+.note-item:last-child { border-bottom:0; }
+.note-meta { flex-shrink:0; display:flex; flex-direction:column; gap:4px; min-width:96px; }
+.note-meta time { color:var(--ink-3); font-size:12px; white-space:nowrap; }
+.note-cat { display:inline-flex; align-items:center; padding:2px 8px; border:1px solid var(--line-2); border-radius:2px; background:color-mix(in srgb,var(--mist) 55%,transparent); color:var(--ink-2); font-size:11px; white-space:nowrap; width:max-content; }
+.note-main { flex:1; min-width:0; }
+.note-main strong { font-size:14px; letter-spacing:-.02em; }
+.note-main p { margin-top:3px; color:var(--ink-2); font-size:13px; line-height:1.6; white-space:pre-line; overflow-wrap:anywhere; }
+.note-remove { flex-shrink:0; }
+#note-form textarea { width:100%; min-height:96px; padding:7px 10px; border:1px solid var(--line-2); border-radius:2px; background:var(--card); font-size:13px; line-height:1.6; resize:vertical; }
+#note-form textarea:hover { border-color:var(--ink-3); }
+@media (max-width:900px) {
+  .note-band { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:10px; }
+  .note-band > div:nth-child(4) { padding-left:0; border-left:0; }
+  .note-item { gap:9px; padding:11px 0; }
+  .note-meta { min-width:74px; }
+  .note-remove { padding:2px; }
 }
