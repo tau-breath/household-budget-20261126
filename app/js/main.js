@@ -8,6 +8,7 @@ const routes = {
   '/transactions': { title: '거래내역', load: () => import('./pages/transactions.js') },
   '/budget': { title: '예산', load: () => import('./pages/budget.js') },
   '/fixed': { title: '고정비', load: () => import('./pages/fixed.js') },
+  '/loans': { title: '대출·할부', load: () => import('./pages/loans.js') },
   '/goals': { title: '저축목표', load: () => import('./pages/goals.js') },
   '/report': { title: '리포트', load: () => import('./pages/report.js') },
   '/notes': { title: '메모', load: () => import('./pages/notes.js') },

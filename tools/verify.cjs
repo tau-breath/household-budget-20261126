@@ -6,7 +6,7 @@ const path = require('path');
 
 const BASE = (process.env.BASE || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const OUT = process.env.OUT || '/data/home/work/shots';
-const ROUTES = ['/', '/calendar', '/transactions', '/budget', '/fixed', '/goals', '/report', '/notes', '/settings'];
+const ROUTES = ['/', '/calendar', '/transactions', '/budget', '/fixed', '/goals', '/report', '/notes', '/settings', '/loans'];
 const problems = [];
 const note = (msg) => problems.push(msg);
 
@@ -129,6 +129,19 @@ async function open(page, route) {
   if (fixedCountAfter !== fixedCountBefore + 1) note(`fixed add did not add a row (${fixedCountBefore} -> ${fixedCountAfter})`);
   await page.evaluate(() => localStorage.removeItem('yeoul-household-v1'));
 
+
+  // 대출·할부: 추가 상환 계산기 (제출 후 결과 갱신)
+  await open(page, '/loans');
+  const planBefore = await page.textContent('[data-extra-result]');
+  await page.fill('[data-extra-plan] [name=extra]', '200000');
+  await page.click('[data-extra-plan] button[type=submit]');
+  const planChanged = await page.textContent('[data-extra-result]');
+  if (planBefore === planChanged) note('extra plan did not recompute after submit');
+  await page.fill('[data-extra-plan] [name=extra]', '100000');
+  await page.click('[data-extra-plan] button[type=submit]');
+  const planResult = (await page.textContent('[data-extra-result]')).replace(/\s+/g, ' ').trim();
+  if (!/개월/.test(planResult) || !/원/.test(planResult)) note(`extra plan result missing figures: ${planResult}`);
+  console.log(`extra plan -> ${planResult}`);
   // 저축목표: 납입 + 목표 추가
   await open(page, '/goals');
   const savedBefore = await page.textContent('.goal-figures strong');

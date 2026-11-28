@@ -228,7 +228,12 @@ export const assets = [
   { name: '적금', amount: 12000000, note: '매달 27일 정기적으로 붓는 자금' },
   { name: '투자', amount: 3600000, note: '장기 자산 배분분' },
   { name: '연금저축', amount: 2150000, note: '세액공제 한도까지 넣는 노후 자금' },
-  { name: '부채', amount: -1240000, note: '다음 달 신용카드 결제 예정' }
+  { name: '부채', amount: -7480000, note: '자동차 할부와 카드 할부 잔액' }
+];
+export const loans = [
+  { id: 'car', name: '자동차 할부', lender: '현대캐피탈', kind: '할부', rate: 4.9, principal: 12000000, balance: 6240000, monthly: 342000, paymentDay: 15, method: '계좌이체', start: '2025-10-15', end: '2027-09-15', note: '아반떼 CN7 · 36개월' },
+  { id: 'card-samsung', name: '삼성카드 할부', lender: '삼성카드', kind: '카드', rate: 0, principal: 1008000, balance: 840000, monthly: 168000, paymentDay: 25, method: '카드', start: '2026-09-25', end: '2027-02-25', note: '냉장고 6개월 무이자' },
+  { id: 'card-woori', name: '우리카드 할부', lender: '우리카드', kind: '카드', rate: 0, principal: 600000, balance: 400000, monthly: 200000, paymentDay: 18, method: '카드', start: '2026-10-18', end: '2026-12-18', note: '겨울 아동복 3개월 무이자' }
 ];
 
 
@@ -246,6 +251,7 @@ export function createSeedState() {
     previousMonth,
     report,
     assets,
+    loans,
     confirmedMonths: []
   });
   const spending = state.transactions

@@ -27,7 +27,7 @@
 }
 * { box-sizing:border-box; }
 html { min-width:320px; background:var(--paper); scroll-behavior:smooth; }
-body { margin:0; min-height:100vh; }
+body { margin:0; min-height:100vh; word-break:keep-all; overflow-wrap:break-word; }
 button,input,select,textarea { font:inherit; color:inherit; }
 button,a,input,select { -webkit-tap-highlight-color:transparent; }
 button { cursor:pointer; }
@@ -86,6 +86,7 @@ svg { display:block; }
 .section-title > span,.section-title > a { color:var(--ink-3); font-size:12px; }
 .text-link { border-bottom:1px solid var(--line-2); color:var(--ink-3); }
 .text-link:hover { color:var(--persimmon); border-color:var(--persimmon); }
+.hero-link { color:color-mix(in srgb,var(--card) 85%,transparent); border-bottom-color:color-mix(in srgb,var(--card) 40%,transparent); }
 .summary-line { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--ink-2); font-size:12px; }
 .tiny-note { margin-top:10px; color:var(--ink-3); font-size:12px; line-height:1.65; }
 .cat-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; flex:0 0 auto; vertical-align:1px; }
@@ -172,7 +173,7 @@ input[type="number"] { text-align:right; }
 .hero-assets strong { color:var(--card); font-size:17px; letter-spacing:-.03em; }
 .hero-assets em { flex-basis:100%; color:color-mix(in srgb,var(--card) 78%,transparent); font-size:12px; font-style:normal; }
 .donut-card { grid-column:span 4; display:flex; flex-direction:column; }
-.donut-row { display:flex; align-items:center; gap:16px; flex:1; }
+.donut-row { display:flex; align-items:center; gap:14px; flex:1; }
 .donut-wrap { position:relative; flex:0 0 auto; width:var(--donut,176px); height:var(--donut,176px); }
 .donut-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; text-align:center; }
 .donut-center span { color:var(--ink-3); font-size:12px; letter-spacing:.04em; }
@@ -183,7 +184,7 @@ input[type="number"] { text-align:right; }
 .legend-list li { display:grid; grid-template-columns:auto 1fr auto auto; align-items:baseline; gap:6px; font-size:12px; }
 .legend-name { color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .legend-share { color:var(--ink-4); font-size:12px; }
-.legend-value { min-width:46px; text-align:right; font-weight:600; font-size:12px; }
+.legend-value { min-width:52px; text-align:right; font-weight:600; font-size:12px; }
 .stat-strip { grid-column:1 / -1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:0; }
 .stat { padding:14px 18px 13px; border-left:1px solid var(--line); }
 .stat:first-child { border-left:0; }
@@ -272,6 +273,23 @@ input[type="number"] { text-align:right; }
 .budget-band dt { color:var(--ink-3); font-size:12px; white-space:nowrap; }
 .budget-band dd { margin-top:2px; font-size:clamp(13px,1.05vw,17px); font-weight:600; letter-spacing:-.04em; white-space:nowrap; }
 .budget-band .summary-line { margin-top:10px; padding-top:0; border-top:0; }
+
+.loan-list { display:flex; flex-direction:column; }
+.loan-item { padding:12px 0; border-bottom:1px solid var(--line); }
+.loan-item:first-child { padding-top:0; }
+.loan-item:last-child { padding-bottom:0; border-bottom:0; }
+.loan-top { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+.loan-top > div { min-width:0; }
+.loan-top strong { font-size:15px; }
+.loan-meta { display:block; margin-top:2px; color:var(--ink-3); font-size:12px; }
+.loan-amount { flex:0 0 auto; text-align:right; white-space:nowrap; }
+.loan-amount strong { font-size:16px; letter-spacing:-.03em; }
+.loan-amount span { display:block; color:var(--ink-3); font-size:12px; }
+.loan-item .bar { margin-top:9px; }
+.loan-note { margin-top:6px; color:var(--ink-3); font-size:12px; }
+.plan-result { margin-top:14px; padding:12px; border-left:3px solid var(--pine); background:var(--mist); }
+.plan-result strong { display:block; font-size:13px; }
+.plan-result span { display:block; margin-top:4px; color:var(--ink-2); font-size:12px; }
 
 /* ── calendar page ────────────────────────────────────────────── */
 .cal-head { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin-bottom:4px; }

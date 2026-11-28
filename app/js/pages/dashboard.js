@@ -110,13 +110,13 @@ export function render() {
           ${confirmed ? '<div class="seal" aria-label="이번 달 확정됨">이번 달<br>확정</div>' : ''}
           <p class="hero-line">${dailyLeft === null ? '이번 달 예산과 지출을 함께 적어 두었습니다.' : `남은 ${left}일 동안 하루 <strong>${won(dailyLeft)}</strong>씩 쓰면 예산 안에서 ${Number(state.month.slice(5))}월을 닫습니다.`}</p>
           <p class="insight-line">${escape(monthInsight())}</p>
-          <div class="hero-assets"><span>순자산</span><strong>${won(assets.net)}</strong><em>예금·적금·투자에서 부채를 뺀 금액</em></div>
+          <div class="hero-assets"><span>순자산</span><strong>${won(assets.net)}</strong><a class="text-link hero-link" href="#/loans">부채 ${won(assets.debt)}</a><em>예금·적금·투자에서 부채를 뺀 금액</em></div>
         </div>
       </section>
 
       ${card(`${sectionTitle('분류별 지출 비중', '<a class="text-link" href="#/report">리포트</a>')}
         <div class="donut-row">
-          ${donut(categories.slice(0, 5), { size: 176, thickness: 20, caption: '11월 지출', total: figures.spending, foot: `분류 ${categories.length}개` })}
+          ${donut(categories.slice(0, 5), { size: 150, thickness: 20, caption: '11월 지출', total: figures.spending, foot: `분류 ${categories.length}개` })}
           <ul class="legend-list">${categories.slice(0, 5).map((item) => `<li>${categoryDot(item.color)}<span class="legend-name">${escape(item.name)}</span><span class="legend-share">${item.share.toFixed(0)}%</span><span class="legend-value">${compactWon(item.actual)}</span></li>`).join('')}
             <li class="legend-rest"><span class="cat-dot rest"></span><span class="legend-name">그 밖의 ${categories.length - 5}개 분류</span><span class="legend-share">${(100 - categories.slice(0, 5).reduce((sum, item) => sum + item.share, 0)).toFixed(0)}%</span><span class="legend-value">${compactWon(figures.spending - categories.slice(0, 5).reduce((sum, item) => sum + item.actual, 0))}</span></li>
           </ul>

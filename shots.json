@@ -9,8 +9,8 @@
     "note": "desktop"
   },
   {
-    "file": "2-calendar.png",
-    "path": "#/calendar",
+    "file": "2-transactions.png",
+    "path": "#/transactions",
     "viewport": {
       "width": 1280,
       "height": 800
@@ -18,8 +18,8 @@
     "note": "desktop"
   },
   {
-    "file": "3-budget.png",
-    "path": "#/budget",
+    "file": "3-report.png",
+    "path": "#/report",
     "viewport": {
       "width": 1280,
       "height": 800

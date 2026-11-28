@@ -282,6 +282,73 @@ export function assetsSummary() {
   return { gross, net, debt: net - gross };
 }
 
+function loanDueDate(loan, month) {
+  const day = Math.max(1, Math.min(loan.paymentDay, daysInMonth(month)));
+  return `${month}-${String(day).padStart(2, '0')}`;
+}
+
+function nextLoanDue(loan) {
+  const month = TODAY.slice(0, 7);
+  return [month, shiftMonth(month, 1)]
+    .map((candidate) => loanDueDate(loan, candidate))
+    .find((date) => date >= TODAY && date >= loan.start && date <= loan.end) ?? null;
+}
+
+export function loanSummary() {
+  const balance = state.loans.reduce((sum, loan) => sum + loan.balance, 0);
+  const principal = state.loans.reduce((sum, loan) => sum + loan.principal, 0);
+  const monthly = state.loans.reduce((sum, loan) => sum + loan.monthly, 0);
+  const monthlyInterest = Math.round(state.loans.reduce((sum, loan) => sum + (loan.balance * loan.rate) / 100 / 12, 0));
+  const progress = principal ? ((principal - balance) / principal) * 100 : 0;
+  const nextDue = state.loans
+    .map((loan) => ({ loan, date: nextLoanDue(loan) }))
+    .filter((item) => item.date)
+    .sort((a, b) => a.date.localeCompare(b.date))[0] ?? null;
+  return { balance, principal, monthly, monthlyInterest, progress, count: state.loans.length, nextDue };
+}
+
+export function loanSchedule(months = 3) {
+  const rows = [];
+  for (let offset = 0; offset < months; offset += 1) {
+    const month = shiftMonth(state.month, offset);
+    state.loans.forEach((loan) => {
+      const date = loanDueDate(loan, month);
+      if (date >= loan.start && date <= loan.end) {
+        rows.push({ date, name: loan.name, amount: loan.monthly, method: loan.method });
+      }
+    });
+  }
+  return rows.sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name, 'ko'));
+}
+
+export function extraPaymentPlan(loanId, extra) {
+  const loan = state.loans.find((item) => item.id === loanId);
+  if (!loan || loan.balance <= 0 || loan.monthly <= 0) return null;
+  const rate = loan.rate / 100 / 12;
+  const months = Math.ceil(loan.balance / loan.monthly);
+  const added = Math.max(0, Math.round(Number(extra) || 0));
+  const simulate = (payment) => {
+    let balance = loan.balance;
+    let interest = 0;
+    let count = 0;
+    while (balance > 0 && count < months + 240) {
+      const accrued = balance * rate;
+      interest += accrued;
+      balance = Math.max(0, balance + accrued - payment);
+      count += 1;
+      if (accrued >= payment) break;
+    }
+    return { interest: Math.round(interest), months: count };
+  };
+  const base = simulate(loan.monthly);
+  const plan = simulate(loan.monthly + added);
+  return {
+    savedInterest: Math.max(0, base.interest - plan.interest),
+    monthsSaved: Math.max(0, base.months - plan.months),
+    newMonths: plan.months
+  };
+}
+
 export function addTransaction(input) {
   const transaction = { ...input, id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 7)}` };
   commit({ ...state, transactions: [transaction, ...state.transactions] });

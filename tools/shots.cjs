@@ -9,8 +9,8 @@ const OUT = process.env.OUT || path.join(__dirname, '..', 'screenshots');
 
 const shots = [
   { file: '1-dashboard.png', route: '/', viewport: { width: 1280, height: 800 } },
-  { file: '2-calendar.png', route: '/calendar', viewport: { width: 1280, height: 800 } },
-  { file: '3-budget.png', route: '/budget', viewport: { width: 1280, height: 800 } },
+  { file: '2-transactions.png', route: '/transactions', viewport: { width: 1280, height: 800 } },
+  { file: '3-report.png', route: '/report', viewport: { width: 1280, height: 800 } },
   { file: '4-phone-dashboard.png', route: '/', viewport: { width: 390, height: 844 }, mobile: true }
 ];
 
